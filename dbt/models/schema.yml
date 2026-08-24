@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Заказы после дедупликации и разбора даты из 3 форматов источника.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_order_items
+    description: Позиции заказа с рассчитанным line_total.
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+  - name: fact_orders
+    description: Витрина уровня заказа для BI — то же самое, что строит build_fact_orders() в src/transform.py.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: items_total
+        tests:
+          - not_null

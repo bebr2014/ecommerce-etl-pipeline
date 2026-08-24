@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/*.csv
+warehouse.duckdb
+.venv/
+venv/
+*.egg-info/
+dbt/target/
+dbt/logs/
+dbt/profiles.yml
+dbt/.user.yml
